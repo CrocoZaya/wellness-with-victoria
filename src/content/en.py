@@ -219,7 +219,7 @@ T["bold"].update({
     "reels": ["Short videos.", "Real tips.", "Straight from Victoria."],
     "reels_text": "Quick, honest nutrition tips from Victoria’s kitchen and life. Tap a video to watch with sound.",
     "reels_btn": "More videos",
-    "arc": "Eat plants ✳ Feel alive ✳ ",
+    "arc": "More plants ✳ More energy ✳ Less guesswork ✳ ",
     "sound": "Sound on",
     "styleguide": "Design system",
 })
