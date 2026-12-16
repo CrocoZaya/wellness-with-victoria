@@ -40,6 +40,7 @@ EMAIL = "wellnesswithvictoria@gmail.com"
 FB_GROUP = "https://www.facebook.com/groups/230573610480711"
 # Contact form recipient: set in src/root/contact/send.php
 SITE_URL = "https://wellnesswithvictoria.com"
+GTM_ID = "GTM-TWVHDKP2"  # Google Tag Manager container
 
 LANGS = ["en", "ru", "es"]
 LANG_LABEL = {"en": "EN", "ru": "RU", "es": "ES"}
@@ -360,6 +361,16 @@ def layout(T, lang, here, page, title, description, body, alt_paths, noindex=Fal
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500}});
+try{{if(localStorage.getItem('wwv-consent')==='granted')gtag('consent','update',{{analytics_storage:'granted'}});}}catch(e){{}}</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','{GTM_ID}');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
@@ -378,6 +389,10 @@ def layout(T, lang, here, page, title, description, body, alt_paths, noindex=Fal
 <link rel="stylesheet" href="{up}assets/css/style.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#main">{e(T['skip'])}</a>
 <header class="site-header">
   <div class="container">
@@ -404,9 +419,15 @@ def layout(T, lang, here, page, title, description, body, alt_paths, noindex=Fal
       </ul></div>
     </div>
     <p class="wordmark" aria-hidden="true" data-scroll-x="-30">{e(T['bold']['giant'])} ✳ Victoria ✳ {e(T['bold']['giant'])}</p>
-    <p class="disclaimer">{e(T['footer']['disclaimer'])}<br>&copy; <span id="y">2026</span> {e(T['brand'])}</p>
+    <p class="disclaimer">{e(T['footer']['disclaimer'])}<br>&copy; <span id="y">2026</span> {e(T['brand'])} &middot; <button type="button" class="linklike" id="cookie-settings">{e(T['cookies']['settings'])}</button></p>
   </div>
 </footer>
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="{e(T['cookies']['label'])}" hidden>
+  <p>{e(T['cookies']['text'])}</p>
+  <div class="consent-actions"><button class="btn" type="button" data-consent="granted"><span class="btn-lbl">{e(T['cookies']['accept'])}</span></button>
+  <button class="btn btn--ghost" type="button" data-consent="denied"><span class="btn-lbl">{e(T['cookies']['decline'])}</span></button></div>
+</div>
+<script src="{up}assets/js/consent.js" defer></script>
 <script src="{up}assets/js/site.js" defer></script>
 </body>
 </html>

@@ -13,6 +13,7 @@ T = {
         "fb": "Únete a la comunidad de Facebook",
         "disclaimer": "La información de este sitio es solo educativa y no sustituye el consejo médico. Consulta a tu médico antes de cambiar tu alimentación o tu medicación.",
     },
+    "cookies": {"text": "Uso cookies para entender cómo se usa este sitio y hacerlo más útil. Puedes aceptar o rechazar las cookies de análisis.", "accept": "Aceptar", "decline": "Rechazar", "settings": "Configuración de cookies", "label": "Consentimiento de cookies"},
     "home": {
         "meta_title": "Wellness With Victoria | Coach de nutrición vegetal",
         "meta_desc": "Coaching de nutrición vegetal e integral con Victoria. Recetas, sesiones personales y una llamada de introducción gratuita de 30 minutos.",
