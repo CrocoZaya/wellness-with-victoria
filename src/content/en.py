@@ -172,6 +172,9 @@ T = {
         "topics": ["Consultation", "Retreats", "Recipes", "Other"],
         "message": "Message",
         "send": "Send message",
-        "form_note": "This opens your email app with your message ready to send.",
+        "your_email": "Your email",
+        "ok": "Thank you! Your message has been sent.",
+        "err": "The message could not be sent. Please try again later.",
+        "cap": "Please complete the check above the button.",
     },
 }

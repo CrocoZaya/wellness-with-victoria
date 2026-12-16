@@ -162,3 +162,7 @@ form .btn { margin-top: 1.2rem; }
 .disclaimer { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2rem; padding-top: 1rem; font-size: .8rem; opacity: .85; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .panel { padding: 1.25rem; } .section { padding: 3rem 0; } .cta { padding: 2rem 1.25rem; } }
+.hp { position: absolute; left: -9999px; }
+.cf-turnstile { margin-top: 1rem; min-height: 65px; }
+.contact-status { margin-top: .8rem; font-weight: 400; }
+.contact-status.ok { color: var(--accent); } .contact-status.err { color: #b3261e; }

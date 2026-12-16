@@ -38,7 +38,7 @@ IMG = {
 
 EMAIL = "wellnesswithvictoria@gmail.com"
 FB_GROUP = "https://www.facebook.com/groups/230573610480711"
-FORM_TO = "idealglasscreations@gmail.com"  # contact form recipient
+# Contact form recipient: set in src/root/contact/send.php
 SITE_URL = "https://wellnesswithvictoria.com"
 
 LANGS = ["en", "ru", "es"]
@@ -309,25 +309,28 @@ def build_contact(T, lang, up):
 <li><strong>{e(C['email'])}</strong><a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li><strong>{e(C['community'])}</strong><a href="{FB_GROUP}" target="_blank" rel="noopener">{e(T['footer']['fb'])}</a></li>
 </ul><p>{e(C['response'])}</p></div>
-<form id="contact-form" data-email="{FORM_TO}">
+<form id="contact-form" action="/contact/send.php" method="post"
+ data-ok="{e(C['ok'])}" data-err="{e(C['err'])}" data-cap="{e(C['cap'])}">
 <h2>{e(C['form_title'])}</h2>
-<label for="name">{e(C['name'])}</label><input id="name" name="name" autocomplete="name" required>
+<input type="hidden" name="lang" value="{lang}">
+<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label for="name">{e(C['name'])}</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+<label for="email">{e(C['your_email'])}</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
 <label for="topic">{e(C['topic'])}</label><select id="topic" name="topic">{opts}</select>
-<label for="message">{e(C['message'])}</label><textarea id="message" name="message" required></textarea>
+<label for="message">{e(C['message'])}</label><textarea id="message" name="message" maxlength="5000" required></textarea>
+<div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-language="{lang}"></div>
 <button class="btn btn-dark" type="submit">{e(C['send'])}</button>
-<p style="font-size:.85rem;margin-top:.8rem">{e(C['form_note'])}</p>
+<p class="contact-status" role="status" aria-live="polite"></p>
 </form></div></section>
-<script>
-document.getElementById('contact-form').addEventListener('submit',function(ev){{ev.preventDefault();var f=this;
-var s=encodeURIComponent(f.topic.value+' — '+f.name.value);var b=encodeURIComponent(f.message.value+'\\n\\n'+f.name.value);
-window.location.href='mailto:'+f.dataset.email+'?subject='+s+'&body='+b;}});
-</script>"""
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="{up}assets/js/contact.js" defer></script>"""
 
 
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
+    shutil.copytree(SRC / "root", OUT, dirs_exist_ok=True)  # server files, e.g. contact/send.php
     content = {l: load(l) for l in LANGS}
 
     def alts(page, slug=None):

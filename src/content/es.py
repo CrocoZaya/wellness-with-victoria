@@ -172,6 +172,9 @@ T = {
         "topics": ["Consulta", "Retiros", "Recetas", "Otro"],
         "message": "Mensaje",
         "send": "Enviar mensaje",
-        "form_note": "Se abrirá tu aplicación de correo con el mensaje listo para enviar.",
+        "your_email": "Tu correo electrónico",
+        "ok": "¡Gracias! Tu mensaje ha sido enviado.",
+        "err": "No se pudo enviar el mensaje. Inténtalo más tarde.",
+        "cap": "Completa la verificación encima del botón.",
     },
 }

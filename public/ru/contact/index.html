@@ -34,19 +34,21 @@
 <li><strong>Эл. почта</strong><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
 <li><strong>Сообщество</strong><a href="https://www.facebook.com/groups/230573610480711" target="_blank" rel="noopener">Сообщество в Facebook</a></li>
 </ul><p>Обычно я отвечаю в течение 2 рабочих дней.</p></div>
-<form id="contact-form" data-email="idealglasscreations@gmail.com">
+<form id="contact-form" action="/contact/send.php" method="post"
+ data-ok="Спасибо! Ваше сообщение отправлено." data-err="Не удалось отправить сообщение. Попробуйте позже." data-cap="Пожалуйста, пройдите проверку над кнопкой.">
 <h2>Отправить сообщение</h2>
-<label for="name">Ваше имя</label><input id="name" name="name" autocomplete="name" required>
+<input type="hidden" name="lang" value="ru">
+<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label for="name">Ваше имя</label><input id="name" name="name" autocomplete="name" maxlength="100" required>
+<label for="email">Ваш email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
 <label for="topic">Тема</label><select id="topic" name="topic"><option value="Консультация">Консультация</option><option value="Ретриты">Ретриты</option><option value="Рецепты">Рецепты</option><option value="Другое">Другое</option></select>
-<label for="message">Сообщение</label><textarea id="message" name="message" required></textarea>
+<label for="message">Сообщение</label><textarea id="message" name="message" maxlength="5000" required></textarea>
+<div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-language="ru"></div>
 <button class="btn btn-dark" type="submit">Отправить</button>
-<p style="font-size:.85rem;margin-top:.8rem">Откроется ваше почтовое приложение с готовым письмом.</p>
+<p class="contact-status" role="status" aria-live="polite"></p>
 </form></div></section>
-<script>
-document.getElementById('contact-form').addEventListener('submit',function(ev){ev.preventDefault();var f=this;
-var s=encodeURIComponent(f.topic.value+' — '+f.name.value);var b=encodeURIComponent(f.message.value+'\n\n'+f.name.value);
-window.location.href='mailto:'+f.dataset.email+'?subject='+s+'&body='+b;});
-</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="../../assets/js/contact.js" defer></script>
 </main>
 <footer class="site-footer">
   <div class="container">

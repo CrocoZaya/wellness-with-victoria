@@ -25,6 +25,22 @@ jobs:
           chmod 600 ~/.ssh/id_sg
           ssh-keyscan -p 18765 "${{ secrets.SG_HOST }}" >> ~/.ssh/known_hosts
 
+      - name: Configure contact form captcha
+        env:
+          TS_SITE: ${{ secrets.TURNSTILE_SITE_KEY }}
+          TS_SECRET: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          TS_SITE=$(printf %s "$TS_SITE" | tr -d '[:space:]'); TS_SECRET=$(printf %s "$TS_SECRET" | tr -d '[:space:]')
+          case "$TS_SITE" in 0x*) ;; *) [ -n "$TS_SITE" ] && echo "::warning::TURNSTILE_SITE_KEY is not a Turnstile key, using test keys"; TS_SITE=""; TS_SECRET="";; esac
+          case "$TS_SECRET" in 0x*) ;; *) TS_SITE=""; TS_SECRET="";; esac
+          if [ -n "$TS_SITE" ]; then
+            grep -rl --include='*.html' '1x00000000000000000000AA' public | xargs -r sed -i "s/1x00000000000000000000AA/$TS_SITE/g"
+          else
+            echo "::warning::Turnstile secrets missing, contact form uses Cloudflare test keys"
+          fi
+          [ -n "$TS_SECRET" ] || TS_SECRET=1x0000000000000000000000000000000AA
+          printf "<?php return ['turnstile_secret' => '%s'];\n" "$TS_SECRET" > public/contact/config.php
+
       - name: Upload changed files with rsync
         env:
           SSHPASS: ${{ secrets.SG_SSH_PASSPHRASE }}
