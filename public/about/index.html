@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+try{if(localStorage.getItem('wwv-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'});}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -64,9 +67,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="https://www.facebook.com/groups/230573610480711" rel="noopener" target="_blank">Join the Facebook community</a></li>
       </ul></div>
     </div>
-    <p class="disclaimer">The information on this site is for education only and is not a substitute for medical advice. Talk to your doctor before making changes to your diet or medication.<br>&copy; <span id="y">2026</span> Wellness With Victoria</p>
+    <p class="disclaimer">The information on this site is for education only and is not a substitute for medical advice. Talk to your doctor before making changes to your diet or medication.<br>&copy; <span id="y">2026</span> Wellness With Victoria &middot; <button type="button" class="linklike" id="cookie-settings">Cookie settings</button></p>
   </div>
 </footer>
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+  <p>I use cookies to understand how visitors use this site, so I can make it more helpful. You can accept or decline analytics cookies.</p>
+  <div class="consent-actions"><button class="btn btn-dark" data-consent="granted">Accept</button>
+  <button class="btn btn-outline" data-consent="denied">Decline</button></div>
+</div>
+<script src="../assets/js/consent.js" defer></script>
 <script>
 document.querySelector('.menu-toggle').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);});
 document.getElementById('y').textContent=new Date().getFullYear();

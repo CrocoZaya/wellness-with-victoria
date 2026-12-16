@@ -13,6 +13,7 @@ T = {
         "fb": "Join the Facebook community",
         "disclaimer": "The information on this site is for education only and is not a substitute for medical advice. Talk to your doctor before making changes to your diet or medication.",
     },
+    "cookies": {"text": "I use cookies to understand how visitors use this site, so I can make it more helpful. You can accept or decline analytics cookies.", "accept": "Accept", "decline": "Decline", "settings": "Cookie settings", "label": "Cookie consent"},
     "home": {
         "meta_title": "Wellness With Victoria | Plant-Based Nutrition Coach",
         "meta_desc": "Plant-based, whole-food nutrition coaching with Victoria. Recipes, personal coaching and a free 30-minute intro call.",

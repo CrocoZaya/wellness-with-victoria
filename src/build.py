@@ -104,6 +104,9 @@ def layout(T, lang, here, page, title, description, body, alt_paths):
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500}});
+try{{if(localStorage.getItem('wwv-consent')==='granted')gtag('consent','update',{{analytics_storage:'granted'}});}}catch(e){{}}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
 new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
@@ -154,9 +157,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="{FB_GROUP}" rel="noopener" target="_blank">{e(T['footer']['fb'])}</a></li>
       </ul></div>
     </div>
-    <p class="disclaimer">{e(T['footer']['disclaimer'])}<br>&copy; <span id="y">2026</span> {e(T['brand'])}</p>
+    <p class="disclaimer">{e(T['footer']['disclaimer'])}<br>&copy; <span id="y">2026</span> {e(T['brand'])} &middot; <button type="button" class="linklike" id="cookie-settings">{e(T['cookies']['settings'])}</button></p>
   </div>
 </footer>
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="{e(T['cookies']['label'])}" hidden>
+  <p>{e(T['cookies']['text'])}</p>
+  <div class="consent-actions"><button class="btn btn-dark" data-consent="granted">{e(T['cookies']['accept'])}</button>
+  <button class="btn btn-outline" data-consent="denied">{e(T['cookies']['decline'])}</button></div>
+</div>
+<script src="{up}assets/js/consent.js" defer></script>
 <script>
 document.querySelector('.menu-toggle').addEventListener('click',function(){{var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);}});
 document.getElementById('y').textContent=new Date().getFullYear();
