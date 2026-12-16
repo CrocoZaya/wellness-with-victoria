@@ -1,0 +1,47 @@
+name: Deploy to SiteGround
+
+# Same setup as book-of-memory. Manual for now: the first run replaces the live WordPress home page.
+# Switch on automatic deploys later by uncommenting the push trigger.
+on:
+  # push:
+  #   branches: [main]
+  #   paths: ["public/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SG_SSH_KEY }}" > ~/.ssh/id_sg
+          chmod 600 ~/.ssh/id_sg
+          ssh-keyscan -p 18765 "${{ secrets.SG_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload changed files with rsync
+        env:
+          SSHPASS: ${{ secrets.SG_SSH_PASSPHRASE }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          RSH="ssh -p 18765 -i ~/.ssh/id_sg -o IdentitiesOnly=yes"
+          if [ -n "$SSHPASS" ]; then RSH="sshpass -P passphrase -e $RSH"; fi
+          rsync -rlvz --checksum --exclude '.DS_Store' \
+            -e "$RSH" \
+            public/ "${{ secrets.SG_USER }}@${{ secrets.SG_HOST }}:${{ secrets.SG_REMOTE_PATH }}/"
+
+      - name: Flush SiteGround cache
+        continue-on-error: true
+        env:
+          SSHPASS: ${{ secrets.SG_SSH_PASSPHRASE }}
+        run: |
+          RSH="ssh -p 18765 -i ~/.ssh/id_sg -o IdentitiesOnly=yes"
+          if [ -n "$SSHPASS" ]; then RSH="sshpass -P passphrase -e $RSH"; fi
+          $RSH "${{ secrets.SG_USER }}@${{ secrets.SG_HOST }}" \
+            'site-tools-client domain-all update id=1 flush_cache=1 && echo cache flushed'

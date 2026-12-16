@@ -16,9 +16,31 @@ jobs:
           python-version: "3.12"
       - name: Download images
         run: python3 src/fetch_images.py
-      - name: Download videos
+
+      # Videos: copied straight from the server's uploads folder over SSH
+      # (same SG_* secrets as the deploy workflow). Skipped if the secrets are missing.
+      - name: Download videos from server
         if: always()
-        run: python3 src/fetch_videos.py
+        env:
+          SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SG_HOST: ${{ secrets.SG_HOST }}
+          SG_USER: ${{ secrets.SG_USER }}
+          SG_REMOTE_PATH: ${{ secrets.SG_REMOTE_PATH }}
+          SSHPASS: ${{ secrets.SG_SSH_PASSPHRASE }}
+        run: |
+          if [ -z "$SG_SSH_KEY" ] || [ -z "$SG_HOST" ]; then echo "::warning::SG_* secrets not set, skipping videos"; exit 0; fi
+          mkdir -p ~/.ssh src/assets/video
+          printf '%s\n' "$SG_SSH_KEY" > ~/.ssh/id_sg && chmod 600 ~/.ssh/id_sg
+          ssh-keyscan -p 18765 "$SG_HOST" >> ~/.ssh/known_hosts
+          sudo apt-get install -y -qq sshpass >/dev/null
+          RSH="ssh -p 18765 -i ~/.ssh/id_sg -o IdentitiesOnly=yes"
+          if [ -n "$SSHPASS" ]; then RSH="sshpass -P passphrase -e $RSH"; fi
+          rsync -rvz --no-relative --include='*/' --include='*.mp4' --include='*.MP4' --exclude='*' \
+            -e "$RSH" "$SG_USER@$SG_HOST:$SG_REMOTE_PATH/wp-content/uploads/" /tmp/videos/
+          find /tmp/videos -type f -iname '*.mp4' -exec cp -n {} src/assets/video/ \;
+          echo "## Videos found" >> "$GITHUB_STEP_SUMMARY"
+          ls -la src/assets/video | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Rebuild pages with local images
         if: always()
         run: python3 src/build.py
@@ -29,5 +51,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/assets/img src/assets/video public
           git diff --cached --quiet && echo "Nothing new" && exit 0
-          git commit -m "Download images from old site and use local copies"
+          git commit -m "Download images and videos from old site"
           git push
