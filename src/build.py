@@ -179,7 +179,7 @@ document.getElementById('y').textContent=new Date().getFullYear();
 
 def services_cards(T, up, lang):
     keys = [("call", "avocado", page_path(lang, "contact") + "#contact-form"),
-            ("consult", "consult", page_path(lang, "services") + "#prices"),
+            ("consult", "consult", page_path(lang, "services") + "#consultation"),
             ("recipes", "recipes", page_path(lang, "recipes"))]
     out = []
     for k, im, href in keys:
@@ -259,7 +259,7 @@ def build_home(T, lang, up):
 <div class="hero-img"><img src="{img('hero')}" alt="{e(H['hero_alt'])}"></div>
 <div class="hero-card"><h1>{e(H['hero'])}</h1><p>{e(H['hero_sub'])}</p>
 <div class="hero-ctas"><a class="btn" href="{up}{page_path(lang, 'contact')}#contact-form">{e(H['hero_cta'])}</a>
-<a class="btn btn-ghost" href="{up}{page_path(lang, 'services')}#prices">{e(H['hero_cta2'])}</a></div></div>
+<a class="btn btn-ghost" href="{up}{page_path(lang, 'services')}">{e(H['hero_cta2'])}</a></div></div>
 </div></section>
 {help_section(T)}
 <section class="section"><div class="container split">

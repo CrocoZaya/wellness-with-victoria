@@ -21,7 +21,7 @@ T = {
         "hero_sub": "Te ayudo a crear una alimentación vegetal e integral que te dé energía y encaje con tu vida. Empieza con una llamada gratuita de 30 minutos.",
         "hero_alt": "Alimentos integrales frescos: frutas, verduras, cereales, frutos secos y semillas",
         "hero_cta": "Llamada gratuita de 30 min",
-        "hero_cta2": "Servicios y precios",
+        "hero_cta2": "Ver mis servicios",
         "meet": "Conoce a Victoria",
         "journey": "Mi camino hacia la salud",
         "read_story": "Lee mi historia",

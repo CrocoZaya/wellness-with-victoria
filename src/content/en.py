@@ -21,7 +21,7 @@ T = {
         "hero_sub": "I help you build a whole-food, plant-based way of eating that gives you energy and fits your life. Start with a free 30-minute call.",
         "hero_alt": "Fresh whole foods: fruit, vegetables, grains, nuts and seeds",
         "hero_cta": "Book a free 30-min call",
-        "hero_cta2": "Services and prices",
+        "hero_cta2": "See my services",
         "meet": "Meet Victoria",
         "journey": "Victoria’s Journey to Health",
         "read_story": "Read my story",
