@@ -61,9 +61,9 @@ T = {
         },
         "call": {"title": "Free 30-minute call", "short": "Not sure where to start? Let’s talk about your goals, with no commitment."},
         "pricing_title": "Prices",
-        "pricing": [["Free intro call", "Free", "30 minutes", "Tell me about your goals, ask your questions and see if we’re a good fit."], ["Coaching session", "$200", "60 minutes", "A personal session and a plan you can start using the same week."]],
+        "pricing": [["Free intro call", "Free", "30 minutes", "Tell me about your goals, ask your questions and see if we’re a good fit."], ["Coaching session", "$50 CAD", "60 minutes", "A personal session and a plan you can start using the same week."]],
         "faq_title": "Questions",
-        "faq": [["What happens on the free call?", "We talk for 30 minutes about your goals, how you eat today and what you’d like to change, and decide together if coaching is right for you."], ["How much does a session cost?", "A 60-minute coaching session is $200. The first 30-minute call is free."], ["Do I need to be vegan already?", "No. We start from how you eat today and move at a pace that works for you."], ["Is this medical advice?", "No. I’m a holistic nutrition coach, not a doctor or registered dietitian. If you have symptoms or a medical condition, keep working with your doctor. I can suggest questions and tests to ask them about."]],
+        "faq": [["What happens on the free call?", "We talk for 30 minutes about your goals, how you eat today and what you’d like to change, and decide together if coaching is right for you."], ["How much does a session cost?", "A 60-minute coaching session is $50 CAD. The first 30-minute call is free."], ["Do I need to be vegan already?", "No. We start from how you eat today and move at a pace that works for you."], ["Is this medical advice?", "No. I’m a holistic nutrition coach, not a doctor or registered dietitian. If you have symptoms or a medical condition, keep working with your doctor. I can suggest questions and tests to ask them about."]],
         "recipes": {
             "title": "Healthy recipes",
             "short": "Discover delicious and nutritious recipes to enhance your well-being and vitality.",

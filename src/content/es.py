@@ -61,9 +61,9 @@ T = {
         },
         "call": {"title": "Llamada gratuita de 30 minutos", "short": "¿No sabes por dónde empezar? Hablemos de tus objetivos, sin compromiso."},
         "pricing_title": "Precios",
-        "pricing": [["Llamada de introducción", "Gratis", "30 minutos", "Cuéntame tus objetivos, haz tus preguntas y veamos si encajamos."], ["Sesión de coaching", "$200", "60 minutos", "Una sesión personal y un plan que puedes empezar a aplicar esa misma semana."]],
+        "pricing": [["Llamada de introducción", "Gratis", "30 minutos", "Cuéntame tus objetivos, haz tus preguntas y veamos si encajamos."], ["Sesión de coaching", "$50 CAD", "60 minutos", "Una sesión personal y un plan que puedes empezar a aplicar esa misma semana."]],
         "faq_title": "Preguntas frecuentes",
-        "faq": [["¿Qué pasa en la llamada gratuita?", "Hablamos 30 minutos sobre tus objetivos, cómo comes ahora y qué te gustaría cambiar, y decidimos juntos si el coaching es para ti."], ["¿Cuánto cuesta una sesión?", "Una sesión de coaching de 60 minutos cuesta $200. La primera llamada de 30 minutos es gratuita."], ["¿Necesito ser vegano ya?", "No. Empezamos por cómo comes hoy y avanzamos a tu ritmo."], ["¿Es consejo médico?", "No. Soy coach de nutrición holística, no médica ni dietista-nutricionista. Si tienes síntomas o una enfermedad, sigue con tu médico; yo te puedo sugerir preguntas y análisis para comentar con él."]],
+        "faq": [["¿Qué pasa en la llamada gratuita?", "Hablamos 30 minutos sobre tus objetivos, cómo comes ahora y qué te gustaría cambiar, y decidimos juntos si el coaching es para ti."], ["¿Cuánto cuesta una sesión?", "Una sesión de coaching de 60 minutos cuesta $50 CAD. La primera llamada de 30 minutos es gratuita."], ["¿Necesito ser vegano ya?", "No. Empezamos por cómo comes hoy y avanzamos a tu ritmo."], ["¿Es consejo médico?", "No. Soy coach de nutrición holística, no médica ni dietista-nutricionista. Si tienes síntomas o una enfermedad, sigue con tu médico; yo te puedo sugerir preguntas y análisis para comentar con él."]],
         "recipes": {
             "title": "Recetas saludables",
             "short": "Descubre recetas deliciosas y nutritivas para mejorar tu bienestar y vitalidad.",
