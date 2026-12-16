@@ -336,3 +336,5 @@ form .btn { margin-top: var(--s-5); }
   [data-speed], [data-scroll-x], .marquee-track { transform: none !important; }
   .cursor-dot { display: none; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero .badge { top: auto; right: auto; left: 0; bottom: 4%; width: calc(var(--circle) * 1.2); height: calc(var(--circle) * 1.2); }

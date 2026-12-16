@@ -232,9 +232,11 @@ def stat_circles(T):
 
 
 def badge(T):
-    txt = e(T["bold"]["badge"]) * 2
-    return f"""<div class="badge pop" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><path id="badgepath" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
-<text font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#0E2F2B" letter-spacing="1.2"><textPath href="#badgepath">{txt}</textPath></text></svg>30’</div>"""
+    """Rotating circular badge: text around the edge, big figure in the middle."""
+    one = T["bold"]["badge"]
+    txt = e(one * max(1, 54 // len(one)))
+    return f"""<div class="badge pop"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="badgepath" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
+<text font-family="Manrope, sans-serif" font-size="10.5" font-weight="800" fill="#0E2F2B" letter-spacing="1"><textPath href="#badgepath" textLength="350" lengthAdjust="spacing">{txt}</textPath></text></svg><span aria-hidden="true">{e(T["bold"]["badge_num"])}</span><span class="sr-only">{e(T["bold"]["badge_num"])} {e(one.replace("✳", "").strip())}</span></div>"""
 
 
 def frame_video(up, name, T, autoplay=True):
@@ -420,7 +422,7 @@ def build_home(T, lang, up):
 <p class="lead reveal" style="--d:.5s">{e(B['sub'])}</p>
 <div class="btn-row reveal" style="--d:.65s">{button(contact, H['hero_cta'])}{button(up + page_path(lang, 'services'), H['hero_cta2'], 'light')}</div></div>
 <div class="hero-media">{ring()}<div class="arch reveal" style="--d:.2s"><img src="{img('victoria')}" alt="{e(B['portrait_alt'])}" data-speed="-0.1" fetchpriority="high"></div>
-{stat_circles(T)}{badge(T)}</div>
+{badge(T)}</div>
 </div></section>
 {arc(T)}
 <section class="section s-light" style="padding-top:var(--s-6)"><div class="container">
