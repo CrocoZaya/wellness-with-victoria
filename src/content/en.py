@@ -49,9 +49,11 @@ T = {
     "services": {
         "title": "Services",
         "intro": "One-on-one coaching and everyday recipes to support your plant-based journey. Start with a free 30-minute call.",
-        "book_call": "Book a free call",
+        "book_call": "Book my free call",
         "retreat_videos": "Videos from Victoria",
-        "book": "Book a consultation",
+        "book": "Get my plan",
+        "start_here": "Start here",
+        "most_start": "Most clients start with the free call.",
         "see_recipes": "Browse recipes",
         "consult": {
             "title": "Nutrition coaching",

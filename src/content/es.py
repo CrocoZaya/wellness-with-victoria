@@ -49,9 +49,11 @@ T = {
     "services": {
         "title": "Servicios",
         "intro": "Coaching personal y recetas para el día a día en tu camino hacia la alimentación vegetal. Empieza con una llamada gratuita de 30 minutos.",
-        "book_call": "Reservar llamada gratuita",
+        "book_call": "Reservar mi llamada gratis",
         "retreat_videos": "Videos de Victoria",
-        "book": "Reserva una consulta",
+        "book": "Quiero mi plan",
+        "start_here": "Empieza aquí",
+        "most_start": "La mayoría empieza con la llamada gratuita.",
         "see_recipes": "Ver recetas",
         "consult": {
             "title": "Coaching nutricional",

@@ -284,8 +284,10 @@ def pricing(T, up, lang):
     cards = []
     for i, (name, price, length, desc) in enumerate(S["pricing"]):
         label = S["book_call"] if i == 0 else S["book"]
-        cards.append(f"""<article class="price-card reveal" style="--d:{i * 0.1:.1f}s"><p class="meta">{e(length)}</p><h3>{e(name)}</h3>
-<p class="price">{e(price)}</p><p>{e(desc)}</p>{button(up + page_path(lang, 'contact') + '#contact-form', label)}</article>""")
+        tag = f' <span class="tag tag--lime">{e(S["start_here"])}</span>' if i == 0 else ""
+        note = f'<p class="note">{e(S["most_start"])}</p>' if i > 0 else ""
+        cards.append(f"""<article class="price-card reveal" style="--d:{i * 0.1:.1f}s"><p class="meta">{e(length)}{tag}</p><h3>{e(name)}</h3>
+<p class="price">{e(price)}</p><p>{e(desc)}</p>{note}{button(up + page_path(lang, 'contact') + '#contact-form', label)}</article>""")
     return f"""<section class="section s-light section--tight" id="prices"><div class="container">
 <div class="head">{headline([S['pricing_title']], 't-2')}</div><div class="prices">{"".join(cards)}</div></div></section>"""
 
