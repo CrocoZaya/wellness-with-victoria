@@ -40,6 +40,7 @@ EMAIL = "wellnesswithvictoria@gmail.com"
 FB_GROUP = "https://www.facebook.com/groups/230573610480711"
 # Contact form recipient: set in src/root/contact/send.php
 SITE_URL = "https://wellnesswithvictoria.com"
+GTM_ID = "GTM-TWVHDKP2"  # Google Tag Manager container
 
 LANGS = ["en", "ru", "es"]
 LANG_LABEL = {"en": "EN", "ru": "RU", "es": "ES"}
@@ -103,6 +104,13 @@ def layout(T, lang, here, page, title, description, body, alt_paths):
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','{GTM_ID}');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
@@ -118,6 +126,10 @@ def layout(T, lang, here, page, title, description, body, alt_paths):
 <link rel="stylesheet" href="{up}assets/css/style.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#main">{e(T['skip'])}</a>
 <header class="site-header">
   <div class="container">
