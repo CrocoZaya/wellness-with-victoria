@@ -91,43 +91,48 @@ def rel(from_dir, to_dir):
 # Change a value here, rebuild, and every page follows.
 TOKENS = {
     "color": [
-        ("c-forest", "#1E4317", "Deep forest. Text, dark sections, buttons."),
-        ("c-forest-2", "#2D5A22", "Forest hover, quote cards, tile accent."),
-        ("c-sage", "#A9C496", "Sage. Header, hero, accent surfaces."),
-        ("c-sage-mid", "#6B8F4A", "Mid sage. Accent words on light sage (large text only, 3:1)."),
-        ("c-sage-pale", "#D3E2C7", "Pale sage. Tags, tiles, text on forest."),
-        ("c-sage-light", "#E6ECDF", "Light sage. Page background."),
-        ("c-mist", "#F3F6EF", "Mist. Circles, cards, pills, form surfaces."),
-        ("c-white", "#FFFFFF", "White. Frames, rings, accent words on sage."),
+        ("c-forest", "#0E2F2B", "Forest ink. Text, dark sections, buttons."),
+        ("c-forest-2", "#1B4A44", "Forest hover, quote cards, tile accent."),
+        ("c-cream", "#F4EFE4", "Cream. Header, hero, page heroes."),
+        ("c-paper", "#FBF8F1", "Paper. Page background."),
+        ("c-milk", "#FFFDF8", "Milk. Cards, pills, form surfaces."),
+        ("c-lime", "#CDF564", "Lime. Highlights, stat circles, text and accents on forest."),
+        ("c-green", "#2F7A3A", "Leaf green. Accent words on light (5.0:1 on cream)."),
+        ("c-tomato", "#FF6B4A", "Tomato. Badge and small pops, never for text."),
+        ("c-line", "#E3DCCC", "Hairlines and borders on light."),
+        ("c-white", "#FFFFFF", "White. Photo and video frames."),
         ("c-error", "#B3261E", "Form errors."),
     ],
     "semantic": [
-        ("bg", "var(--c-sage-light)", "Page background"),
-        ("text", "var(--c-forest)", "Body text (9.3:1 on bg)"),
-        ("text-inverse", "var(--c-mist)", "Text on forest"),
-        ("accent", "var(--c-sage-mid)", "Accent line in headlines on light"),
-        ("accent-on-sage", "var(--c-white)", "Accent line in headlines on sage"),
+        ("bg", "var(--c-paper)", "Page background"),
+        ("text", "var(--c-forest)", "Body text (13:1 on bg)"),
+        ("text-inverse", "var(--c-milk)", "Text on forest"),
+        ("accent", "var(--c-green)", "Accent line in headlines on light"),
+        ("accent-on-cream", "var(--c-green)", "Accent line in headlines on cream"),
+        ("highlight", "var(--c-lime)", "Marker highlight behind hero accent line"),
+        ("accent-on-forest", "var(--c-lime)", "Accent words, kickers and quotes on forest"),
         ("focus", "var(--c-forest)", "Focus ring"),
         ("error", "var(--c-error)", "Errors"),
     ],
     "font": [
-        ("font-display", '"Roboto Condensed", "Arial Narrow", system-ui, sans-serif', "Headlines, buttons, numbers. Latin + Cyrillic."),
+        ("font-display", '"Unbounded", "Arial Black", system-ui, sans-serif', "Wide display. Headlines, numbers. Latin + Cyrillic."),
+        ("font-ui", 'var(--font-body)', "Buttons, pills, lead paragraphs (Manrope 700/800)."),
         ("font-body", '"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif', "Body text. Latin + Cyrillic."),
         ("fw-display", "800", "Headline weight"),
-        ("tracking-display", "-.035em", "Headline letter-spacing"),
+        ("tracking-display", "-.02em", "Headline letter-spacing"),
         ("tracking-caps", "-.01em", "Letter-spacing for all-caps headlines"),
-        ("lh-tight", ".9", "Headline line-height"),
+        ("lh-tight", ".95", "Headline line-height"),
         ("lh-snug", "1.1", "Lead, small headings"),
         ("lh-body", "1.6", "Body line-height"),
     ],
     "type-scale": [
-        ("fs-mega", "clamp(5rem, 17vw, 17rem)", "Footer wordmark"),
-        ("fs-hero", "clamp(3.8rem, 10vw, 10.5rem)", "Home hero, price"),
-        ("fs-1", "clamp(3rem, 7vw, 7rem)", "Section titles, page titles"),
-        ("fs-2", "clamp(2.2rem, 4.6vw, 4.4rem)", "Sub-sections, marquee"),
-        ("fs-3", "clamp(1.5rem, 2.2vw, 2.1rem)", "Card and tile titles"),
-        ("fs-lead", "clamp(1.3rem, 2vw, 1.8rem)", "Lead paragraph (condensed)"),
-        ("fs-btn", "1.25rem", "Buttons"),
+        ("fs-mega", "clamp(3rem, 12vw, 12rem)", "Footer wordmark"),
+        ("fs-hero", "clamp(2.8rem, 7.4vw, 7.6rem)", "Home hero, price"),
+        ("fs-1", "clamp(2.2rem, 5vw, 5rem)", "Section titles, page titles"),
+        ("fs-2", "clamp(1.7rem, 3.3vw, 3.2rem)", "Sub-sections, marquee"),
+        ("fs-3", "clamp(1.1rem, 1.5vw, 1.45rem)", "Card and tile titles"),
+        ("fs-lead", "clamp(1.15rem, 1.5vw, 1.4rem)", "Lead paragraph (condensed)"),
+        ("fs-btn", "1.05rem", "Buttons"),
         ("fs-body-l", "clamp(1.1rem, 1.4vw, 1.25rem)", "Large body"),
         ("fs-body", "1.0625rem", "Body (17px)"),
         ("fs-small", ".9rem", "Small text"),
@@ -150,8 +155,8 @@ TOKENS = {
         ("bw", "2px", "Border width"), ("bw-focus", "3px", "Focus outline"),
     ],
     "shadow": [
-        ("sh-card", "0 24px 48px -24px rgba(30, 67, 23, .45)", "Frames, cards, circles"),
-        ("sh-header", "0 1px 0 rgba(30, 67, 23, .15)", "Header once scrolled"),
+        ("sh-card", "0 24px 48px -24px rgba(14, 47, 43, .45)", "Frames, cards, circles"),
+        ("sh-header", "0 1px 0 rgba(14, 47, 43, .15)", "Header once scrolled"),
     ],
     "motion": [
         ("ease", "cubic-bezier(.2, .8, .2, 1)", "Default easing"), ("ease-back", "cubic-bezier(.3, 1.6, .5, 1)", "Pop-in overshoot"),
@@ -187,7 +192,7 @@ def submit_button(label):
 
 
 def headline(parts, size="t-1", tag="h2", accent_last=True, caps=False, extra=""):
-    """Condensed headline, one line per part; the last line in the accent colour."""
+    """Display headline, one line per part; the last line in the accent colour."""
     parts = [p for p in parts if p]
     spans = "".join(
         f'<span class="line{" accent" if accent_last and i == len(parts) - 1 and len(parts) > 1 else ""}">{e(p)}</span> '
@@ -199,7 +204,7 @@ def ring(parallax=True):
     return f'<span class="ring" aria-hidden="true"{' data-speed="-0.15"' if parallax else ''}></span>'
 
 
-def arc(T, top="var(--c-sage)", bottom="var(--c-sage-light)", flip=False):
+def arc(T, top="var(--c-cream)", bottom="var(--c-paper)", flip=False):
     """Curved band of moving text between two surfaces."""
     text = e(T["bold"]["arc"]) * 6
     y = "M-200,420 Q800,-40 1800,420"
@@ -208,7 +213,7 @@ def arc(T, top="var(--c-sage)", bottom="var(--c-sage-light)", flip=False):
     return f"""<svg class="arc" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"{style}>
 <rect width="1600" height="480" fill="{top}"/>{fill}
 <path id="arcpath{'f' if flip else ''}" d="{y}" fill="none" stroke="var(--c-forest)" stroke-width="150"/>
-<text class="arc-text" font-size="104" fill="var(--c-sage)" dy="36"><textPath href="#arcpath{'f' if flip else ''}" data-arc startOffset="0">{text}</textPath></text></svg>"""
+<text class="arc-text" font-size="104" fill="var(--accent-on-forest)" dy="36"><textPath href="#arcpath{'f' if flip else ''}" data-arc startOffset="0">{text}</textPath></text></svg>"""
 
 
 def marquee(T):
@@ -229,7 +234,7 @@ def stat_circles(T):
 def badge(T):
     txt = e(T["bold"]["badge"]) * 2
     return f"""<div class="badge pop" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><path id="badgepath" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs>
-<text font-family="Roboto Condensed, sans-serif" font-size="12" font-weight="700" fill="#F3F6EF" letter-spacing="1.2"><textPath href="#badgepath">{txt}</textPath></text></svg>30’</div>"""
+<text font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#0E2F2B" letter-spacing="1.2"><textPath href="#badgepath">{txt}</textPath></text></svg>30’</div>"""
 
 
 def frame_video(up, name, T, autoplay=True):
@@ -299,7 +304,7 @@ def testimonials(T, small=None):
     qs = "".join(f'<blockquote class="quote reveal" style="--d:{i % 3 * 0.08:.2f}s"><p>&ldquo;{e(q)}&rdquo;</p><cite>{e(n)}</cite></blockquote>'
                  for i, (q, n) in enumerate(rest))
     return f"""<section class="section s-forest"><div class="container">
-<p class="kicker reveal" style="color:var(--c-sage)">{e(T['bold']['quotes_kicker'])}</p>
+<p class="kicker reveal" style="color:var(--accent-on-forest)">{e(T['bold']['quotes_kicker'])}</p>
 <blockquote class="quote-big"><p class="split-words">&ldquo;{e(big_q)}&rdquo;</p><cite class="reveal">{e(big_n)}</cite></blockquote>
 <div class="quotes">{qs}</div></div></section>"""
 
@@ -309,12 +314,12 @@ def cta(T, up, lang):
     return f"""<section class="cta-wrap s-light"><div class="container"><div class="cta">{ring(False)}
 {headline(B['ready'], 't-hero', caps=True)}
 <p class="lead reveal">{e(B['ready_text'])}</p>
-<div class="pop" style="--d:.4s">{button(up + page_path(lang, 'contact') + '#contact-form', B['ready_btn'], 'light big')}</div></div></div></section>"""
+<div class="pop" style="--d:.4s">{button(up + page_path(lang, 'contact') + '#contact-form', B['ready_btn'], 'big')}</div></div></div></section>"""
 
 
 def page_hero(title, text=""):
     p = f'<p class="reveal" style="--d:.3s">{e(text)}</p>' if text else ""
-    return f'<section class="page-hero s-sage">{ring()}<div class="container"><h1 class="display split-words">{e(title)}</h1>{p}</div></section>'
+    return f'<section class="page-hero s-cream">{ring()}<div class="container"><h1 class="display split-words">{e(title)}</h1>{p}</div></section>'
 
 
 def draft_note(T):
@@ -364,7 +369,7 @@ def layout(T, lang, here, page, title, description, body, alt_paths, noindex=Fal
 <link rel="icon" href="{img('logo')}">
 <script>document.documentElement.className+=' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Roboto+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/css/tokens.css">
 <link rel="stylesheet" href="{up}assets/css/style.css">
 </head>
@@ -409,9 +414,9 @@ def layout(T, lang, here, page, title, description, body, alt_paths, noindex=Fal
 def build_home(T, lang, up):
     H, B, A = T["home"], T["bold"], T["about"]
     contact = up + page_path(lang, "contact") + "#contact-form"
-    return f"""<section class="hero s-sage"><div class="container hero-grid">
+    return f"""<section class="hero s-cream"><div class="container hero-grid">
 <div><p class="kicker reveal">{e(B['kicker'])}</p>
-{headline([B['h1'][0], B['h1'][1] + ' ' + B['h1'][2]], 't-hero', 'h1', caps=True)}
+{headline(B['h1'], 't-hero', 'h1', caps=True)}
 <p class="lead reveal" style="--d:.5s">{e(B['sub'])}</p>
 <div class="btn-row reveal" style="--d:.65s">{button(contact, H['hero_cta'])}{button(up + page_path(lang, 'services'), H['hero_cta2'], 'light')}</div></div>
 <div class="hero-media">{ring()}<div class="arch reveal" style="--d:.2s"><img src="{img('victoria')}" alt="{e(B['portrait_alt'])}" data-speed="-0.1" fetchpriority="high"></div>
@@ -426,7 +431,7 @@ def build_home(T, lang, up):
 <div>{headline(B['reels'], 't-2')}<p class="lead reveal" style="margin:var(--s-6) 0">{e(B['reels_text'])}</p>
 {button(up + page_path(lang, 'services') + '#videos', B['reels_btn'])}</div>
 </div></section>
-<section class="section s-sage" id="about"><div class="container split">
+<section class="section s-cream" id="about"><div class="container split">
 <div class="sticker-wrap reveal"><div class="portrait portrait--doc" data-speed="0.05"><img src="{img('victoria2')}" alt="{e(A['photo2_alt'])}" loading="lazy"></div><span class="sticker pop">{e(B['diploma'])}</span></div>
 <div>{headline(B['hi'], 't-1')}
 <p class="lead reveal" style="margin:var(--s-6) 0 var(--s-4)">{e(B['hi_lead'])}</p><p class="reveal">{e(B['hi_text'])}</p>
@@ -473,7 +478,7 @@ def build_services(T, lang, up):
 <div class="portrait reveal"><img src="{img(im)}" alt="" loading="lazy"></div>
 <div>{headline([sv['title']], 't-2')}<p class="lead reveal">{e(sv['long'])}</p><ul class="reveal">{lis}</ul>{btn}</div></div></section>""")
     vids = "".join(frame_video(up, v.name, T, autoplay=False) for v in videos())
-    video_sec = f"""<section class="section s-sage" id="videos"><div class="container">{headline([S['retreat_videos']], 't-2')}
+    video_sec = f"""<section class="section s-cream" id="videos"><div class="container">{headline([S['retreat_videos']], 't-2')}
 <div class="video-grid">{vids}</div></div></section>""" if vids else ""
     return (page_hero(S["title"], S["intro"]) + arc(T) + pricing(T, up, lang) + marquee(T)
             + "".join(blocks) + video_sec + faq(T) + cta(T, up, lang))
@@ -549,7 +554,7 @@ def build_styleguide(T, lang, up):
     sem = "".join(f'<div class="sg-swatch"><div style="background:var(--{n})"></div><p><b>--{n}</b><br>{e(v)}<br>{e(d)}</p></div>' for n, v, d in TOKENS["semantic"])
     scale = rows("type-scale", lambda n, v: f'<span class="display" style="font-size:var(--{n});white-space:nowrap;overflow:hidden;max-width:100%">{"Aa Яя" if n != "fs-mega" else "Aa"}</span>')
     space = rows("space", lambda n, v: f'<span class="sg-bar" style="width:var(--{n});max-width:60%"></span>')
-    radius = rows("radius", lambda n, v: f'<span style="width:96px;height:64px;background:var(--c-sage);border-radius:var(--{n})"></span>')
+    radius = rows("radius", lambda n, v: f'<span style="width:96px;height:64px;background:var(--c-green);border-radius:var(--{n})"></span>')
     shadow = rows("shadow", lambda n, v: f'<span style="width:120px;height:64px;background:var(--c-white);border-radius:var(--r-md);box-shadow:var(--{n})"></span>')
     other = rows("font", lambda n, v: "") + rows("size", lambda n, v: "") + rows("motion", lambda n, v: "")
     contact = "#"
@@ -559,14 +564,14 @@ def build_styleguide(T, lang, up):
 <h2 class="display t-2">Colour</h2><div class="sg-grid">{sw}</div>
 <h3>Semantic</h3><div class="sg-grid">{sem}</div>
 <h3>Surfaces</h3><div class="sg-grid">
-<div class="sg-swatch"><div class="s-sage" style="padding:1rem"><b>.s-sage</b></div><p>Header, hero, page heroes</p></div>
+<div class="sg-swatch"><div class="s-cream" style="padding:1rem"><b>.s-cream</b></div><p>Header, hero, page heroes</p></div>
 <div class="sg-swatch"><div class="s-light" style="padding:1rem"><b>.s-light</b></div><p>Default content</p></div>
 <div class="sg-swatch"><div class="s-mist" style="padding:1rem"><b>.s-mist</b></div><p>Alternate content</p></div>
 <div class="sg-swatch"><div class="s-forest" style="padding:1rem"><b>.s-forest</b></div><p>Quotes, footer, CTA</p></div></div>
 
 <h2 class="display t-2">Type</h2>
 <div class="sg-demo" style="display:block">{headline(['You deserve plants.', 'You deserve more.'], 't-1')}
-<p class="lead" style="margin-top:var(--s-5)">Lead · Roboto Condensed 600 · var(--fs-lead)</p><p>Body · Manrope 400 · var(--fs-body). Кириллица: Ешь растения, живи ярко.</p>
+<p class="lead" style="margin-top:var(--s-5)">Lead · Manrope 700 · var(--fs-lead)</p><p>Body · Manrope 400 · var(--fs-body). Кириллица: Ешь растения, живи ярко.</p>
 <p class="kicker">Kicker · label</p>{headline(['Eat plants.', 'Feel alive.'], 't-2', 'p', caps=True)}</div>
 <h3>Scale</h3>{scale}
 <h3>Font, size and motion tokens</h3>{other}
@@ -578,10 +583,10 @@ def build_styleguide(T, lang, up):
 <div class="sg-demo">{button(contact, 'Book a free call')}{button(contact, 'Services and prices', 'light')}{button(contact, 'All recipes', 'ghost')}{button(contact, 'Big CTA', 'big')}</div>
 <div class="sg-demo dark" style="margin-top:var(--s-3)">{button(contact, 'On forest', 'light')}</div>
 <h3>Pills, language switch, tags</h3>
-<div class="sg-demo sage"><a class="pill" href="#">About</a><a class="pill" href="#" aria-current="page">Services</a><a class="pill" href="#">Recipes</a>
+<div class="sg-demo cream"><a class="pill" href="#">About</a><a class="pill" href="#" aria-current="page">Services</a><a class="pill" href="#">Recipes</a>
 <span class="lang"><a href="#" aria-current="true">EN</a><a href="#">RU</a><a href="#">ES</a></span><span class="tag">Breakfast</span><span class="tag">5 min</span></div>
 <h3>Stat circles + spinning badge</h3>
-<div class="sg-demo sage" style="min-height:220px">{stat_circles(T)}<div style="position:relative;width:var(--circle);height:var(--circle)">{badge(T)}</div></div>
+<div class="sg-demo cream" style="min-height:220px">{stat_circles(T)}<div style="position:relative;width:var(--circle);height:var(--circle)">{badge(T)}</div></div>
 <h3>Arc text band</h3></div>
 {arc(T)}
 <div class="container">
