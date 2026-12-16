@@ -181,14 +181,14 @@ def tokens_json():
 # Each returns HTML for one component documented on /styleguide/.
 
 def button(href, label, variant="", attrs=""):
-    """Arrow circle + pill. variant: '' (forest), 'light', 'ghost', 'big' (space-separated)."""
+    """Pill button, label then arrow. variant: '' (forest), 'light', 'ghost', 'big' (space-separated)."""
     cls = "btn" + "".join(f" btn--{v}" for v in variant.split())
-    return (f'<a class="{cls}" href="{href}"{attrs}><span class="btn-ico" aria-hidden="true"><span>&#8599;</span></span>'
-            f'<span class="btn-lbl">{e(label)}</span></a>')
+    return (f'<a class="{cls}" href="{href}"{attrs}><span class="btn-lbl">{e(label)}</span>'
+            f'<span class="btn-ico" aria-hidden="true">&#8594;</span></a>')
 
 
 def submit_button(label):
-    return f'<button class="btn" type="submit"><span class="btn-ico" aria-hidden="true"><span>&#8599;</span></span><span class="btn-lbl">{e(label)}</span></button>'
+    return f'<button class="btn" type="submit"><span class="btn-lbl">{e(label)}</span><span class="btn-ico" aria-hidden="true">&#8594;</span></button>'
 
 
 def headline(parts, size="t-1", tag="h2", accent_last=True, caps=False, extra=""):
@@ -581,7 +581,7 @@ def build_styleguide(T, lang, up):
 <h2 class="display t-2">Space, radius, shadow</h2>{space}{radius}{shadow}
 
 <h2 class="display t-2">Components</h2>
-<h3>Button · arrow circle + pill</h3>
+<h3>Button · pill, label + arrow</h3>
 <div class="sg-demo">{button(contact, 'Book a free call')}{button(contact, 'Services and prices', 'light')}{button(contact, 'All recipes', 'ghost')}{button(contact, 'Big CTA', 'big')}</div>
 <div class="sg-demo dark" style="margin-top:var(--s-3)">{button(contact, 'On forest', 'light')}</div>
 <h3>Pills, language switch, tags</h3>

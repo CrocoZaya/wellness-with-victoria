@@ -45,23 +45,17 @@ h1, h2, h3, h4 { margin: 0; }
 
 /* ---------- Button: arrow circle + pill ---------- */
 .btn { --btn-bg: var(--c-forest); --btn-bg-hover: var(--c-forest-2); --btn-fg: var(--c-lime);
-       display: inline-flex; align-items: center; gap: 3px; text-decoration: none; font-family: var(--font-ui); font-weight: 800; font-size: var(--fs-btn);
-       letter-spacing: 0; color: var(--btn-fg); cursor: pointer; border: 0; background: none; padding: 0; }
-.btn-ico, .btn-lbl { background: var(--btn-bg); min-height: var(--tap-lg); display: inline-flex; align-items: center; transition: background var(--dur-fast) var(--ease), transform var(--dur) var(--ease); }
-.btn-ico { width: var(--tap-lg); justify-content: center; border-radius: 50%; font-size: 1.1em; flex: none; }
-.btn-ico span { display: inline-block; transition: transform var(--dur) var(--ease); }
-.btn-lbl { padding: 0 var(--s-5); border-radius: var(--r-pill); }
-.btn:hover .btn-ico, .btn:hover .btn-lbl { background: var(--btn-bg-hover); }
-.btn:hover .btn-ico span { transform: rotate(45deg); }
-.btn:hover .btn-lbl { transform: translateX(3px); }
+       display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--tap-lg); padding: 0 var(--s-5) 0 var(--s-6); border-radius: var(--r-pill);
+       background: var(--btn-bg); color: var(--btn-fg); border: 0; cursor: pointer; text-decoration: none;
+       font-family: var(--font-ui); font-weight: 800; font-size: var(--fs-btn); letter-spacing: 0;
+       transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur) var(--ease); }
+.btn-ico { display: inline-block; font-size: 1.15em; line-height: 1; transition: transform var(--dur) var(--ease); }
+.btn:hover { background: var(--btn-bg-hover); }
+.btn:hover .btn-ico { transform: translateX(4px); }
 .btn--light { --btn-bg: var(--c-milk); --btn-bg-hover: var(--c-white); --btn-fg: var(--c-forest); }
-.btn--ghost { --btn-fg: var(--c-forest); }
-.btn--ghost .btn-lbl, .btn--ghost .btn-ico { background: transparent; box-shadow: inset 0 0 0 var(--bw) var(--c-forest); }
-.btn--ghost:hover { --btn-fg: var(--c-white); }
-.btn--ghost:hover .btn-lbl, .btn--ghost:hover .btn-ico { background: var(--c-forest); }
-.btn--big { font-size: var(--fs-3); }
-.btn--big .btn-ico, .btn--big .btn-lbl { min-height: 72px; }
-.btn--big .btn-ico { width: 72px; }
+.btn--ghost { --btn-bg: transparent; --btn-bg-hover: var(--c-forest); --btn-fg: var(--c-forest); box-shadow: inset 0 0 0 var(--bw) var(--c-forest); }
+.btn--ghost:hover { --btn-fg: var(--c-lime); }
+.btn--big { font-size: var(--fs-3); min-height: 72px; padding: 0 var(--s-6) 0 var(--s-7); }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-4); }
 
 /* ---------- Pill (nav, tags) ---------- */
