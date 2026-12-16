@@ -218,7 +218,7 @@ def marquee(T):
 
 def stat_circles(T):
     out = []
-    for n, unit, label in T["bold"]["stats"][:3]:
+    for n, unit, label in [x for x in T["bold"]["stats"] if not x[0].startswith("$")][:3]:
         num = n.lstrip("$")
         pre = "$" if n.startswith("$") else ""
         small = f"<small>{e(unit)}</small>" if unit else ""
@@ -257,16 +257,18 @@ def tiles(T):
         for i, (t, s) in enumerate(B["tiles"], 1))
 
 
-def steps_price(T, up, lang):
+def steps_price(T, up, lang, show_price=True):
     B = T["bold"]
     steps = "".join(
         f'<div class="step reveal" style="--d:{i * 0.1:.1f}s"><p class="step-n">{i + 1:02d}</p><h3>{e(t)}</h3><p>{e(d)}</p></div>'
         for i, (t, d) in enumerate(B["steps"]))
+    book = button(up + page_path(lang, 'contact') + '#contact-form', T['services']['book_call'], 'light' if show_price else '')
+    band = (f"""<div class="price-band reveal"><div><p class="kicker">{e(B['price_label'])}</p><p class="price-big">{e(B['price'])}<small> {e(B['price_unit'])}</small></p></div>
+<div><p>{e(B['price_text'])}</p>{book}</div></div>""" if show_price else f'<div class="btn-row reveal" style="margin-top:var(--s-7)">{book}</div>')
     return f"""<section class="section s-light" id="how"><div class="container">
 <div class="head">{headline(B['steps_title'])}</div>
 <div class="steps">{steps}</div>
-<div class="price-band reveal"><div><p class="kicker">{e(B['price_label'])}</p><p class="price-big">{e(B['price'])}<small> {e(B['price_unit'])}</small></p></div>
-<div><p>{e(B['price_text'])}</p>{button(up + page_path(lang, 'contact') + '#contact-form', T['services']['book_call'], 'light')}</div></div>
+{band}
 </div></section>"""
 
 
@@ -411,7 +413,7 @@ def build_home(T, lang, up):
 <div><p class="kicker reveal">{e(B['kicker'])}</p>
 {headline([B['h1'][0], B['h1'][1] + ' ' + B['h1'][2]], 't-hero', 'h1', caps=True)}
 <p class="lead reveal" style="--d:.5s">{e(B['sub'])}</p>
-<div class="btn-row reveal" style="--d:.65s">{button(contact, H['hero_cta'])}{button(up + page_path(lang, 'services') + '#prices', H['hero_cta2'], 'light')}</div></div>
+<div class="btn-row reveal" style="--d:.65s">{button(contact, H['hero_cta'])}{button(up + page_path(lang, 'services'), H['hero_cta2'], 'light')}</div></div>
 <div class="hero-media">{ring()}<div class="arch reveal" style="--d:.2s"><img src="{img('victoria')}" alt="{e(B['portrait_alt'])}" data-speed="-0.1" fetchpriority="high"></div>
 {stat_circles(T)}{badge(T)}</div>
 </div></section>
@@ -430,7 +432,7 @@ def build_home(T, lang, up):
 <p class="lead reveal" style="margin:var(--s-6) 0 var(--s-4)">{e(B['hi_lead'])}</p><p class="reveal">{e(B['hi_text'])}</p>
 {button(up + page_path(lang, 'about'), H['read_story'])}</div>
 </div></section>
-{steps_price(T, up, lang)}
+{steps_price(T, up, lang, show_price=False)}
 {marquee(T)}
 {testimonials(T, small=[0, 2, 4])}
 <section class="section s-light" id="recipes"><div class="container">
