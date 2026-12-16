@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты | Wellness With Victoria</title>
+<meta name="description" content="Есть вопрос или хотите записаться на консультацию? Буду рада вашему сообщению.">
+<link rel="canonical" href="https://wellnesswithvictoria.com/ru/contact/">
+<link rel="alternate" hreflang="en" href="https://wellnesswithvictoria.com/contact/"><link rel="alternate" hreflang="ru" href="https://wellnesswithvictoria.com/ru/contact/"><link rel="alternate" hreflang="es" href="https://wellnesswithvictoria.com/es/contact/"><link rel="alternate" hreflang="x-default" href="https://wellnesswithvictoria.com/contact/">
+<meta property="og:title" content="Контакты | Wellness With Victoria">
+<meta property="og:description" content="Есть вопрос или хотите записаться на консультацию? Буду рада вашему сообщению.">
+<meta property="og:image" content="https://wellnesswithvictoria.com/wp-content/uploads/2024/05/fresh-whole-foods-e1717610491209-773x1024.webp">
+<link rel="icon" href="../../assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="../../ru/"><img src="../../assets/img/logo.webp" alt="Wellness With Victoria" width="64" height="64"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Главное меню">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Главное меню">
+      <ul><li><a href="../../ru/">Главная</a></li><li><a href="../../ru/about/">Обо мне</a></li><li><a href="../../ru/services/">Услуги</a></li><li><a href="../../ru/recipes/">Рецепты</a></li><li><a href="../../ru/blog/">Блог</a></li><li><a href="../../ru/contact/" aria-current="page">Контакты</a></li></ul>
+      <div class="lang" aria-label="Язык"><a href="../../contact/" hreflang="en" lang="en">EN</a><a href="../../ru/contact/" hreflang="ru" lang="ru" aria-current="true">RU</a><a href="../../es/contact/" hreflang="es" lang="es">ES</a></div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><h1>Контакты</h1><p>Есть вопрос или хотите записаться на консультацию? Буду рада вашему сообщению.</p></div></section>
+<section class="section"><div class="container contact-grid">
+<div><h2>Как со мной связаться</h2><ul class="contact-list">
+<li><strong>Эл. почта</strong><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
+<li><strong>Сообщество</strong><a href="https://www.facebook.com/groups/230573610480711" target="_blank" rel="noopener">Сообщество в Facebook</a></li>
+</ul><p>Обычно я отвечаю в течение 2 рабочих дней.</p></div>
+<form id="contact-form" data-email="idealglasscreations@gmail.com">
+<h2>Отправить сообщение</h2>
+<label for="name">Ваше имя</label><input id="name" name="name" autocomplete="name" required>
+<label for="topic">Тема</label><select id="topic" name="topic"><option value="Консультация">Консультация</option><option value="Ретриты">Ретриты</option><option value="Рецепты">Рецепты</option><option value="Другое">Другое</option></select>
+<label for="message">Сообщение</label><textarea id="message" name="message" required></textarea>
+<button class="btn btn-dark" type="submit">Отправить</button>
+<p style="font-size:.85rem;margin-top:.8rem">Откроется ваше почтовое приложение с готовым письмом.</p>
+</form></div></section>
+<script>
+document.getElementById('contact-form').addEventListener('submit',function(ev){ev.preventDefault();var f=this;
+var s=encodeURIComponent(f.topic.value+' — '+f.name.value);var b=encodeURIComponent(f.message.value+'\n\n'+f.name.value);
+window.location.href='mailto:'+f.dataset.email+'?subject='+s+'&body='+b;});
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Wellness With Victoria</h4><p>Консультации по растительному питанию из цельных продуктов, которые помогают справиться с проблемами со здоровьем и чувствовать себя лучше.</p></div>
+      <div><h4>Разделы</h4><ul><li><a href="../../ru/">Главная</a></li><li><a href="../../ru/about/">Обо мне</a></li><li><a href="../../ru/services/">Услуги</a></li><li><a href="../../ru/recipes/">Рецепты</a></li><li><a href="../../ru/blog/">Блог</a></li><li><a href="../../ru/contact/" aria-current="page">Контакты</a></li></ul></div>
+      <div><h4>Связь</h4><ul>
+        <li><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/groups/230573610480711" rel="noopener" target="_blank">Сообщество в Facebook</a></li>
+      </ul></div>
+    </div>
+    <p class="disclaimer">Информация на сайте носит ознакомительный характер и не заменяет консультацию врача. Перед изменением рациона или приёма лекарств посоветуйтесь с врачом.<br>&copy; <span id="y">2026</span> Wellness With Victoria</p>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-toggle').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);});
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

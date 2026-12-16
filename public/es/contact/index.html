@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | Wellness With Victoria</title>
+<meta name="description" content="¿Tienes una pregunta o quieres reservar una consulta? Me encantará saber de ti.">
+<link rel="canonical" href="https://wellnesswithvictoria.com/es/contact/">
+<link rel="alternate" hreflang="en" href="https://wellnesswithvictoria.com/contact/"><link rel="alternate" hreflang="ru" href="https://wellnesswithvictoria.com/ru/contact/"><link rel="alternate" hreflang="es" href="https://wellnesswithvictoria.com/es/contact/"><link rel="alternate" hreflang="x-default" href="https://wellnesswithvictoria.com/contact/">
+<meta property="og:title" content="Contacto | Wellness With Victoria">
+<meta property="og:description" content="¿Tienes una pregunta o quieres reservar una consulta? Me encantará saber de ti.">
+<meta property="og:image" content="https://wellnesswithvictoria.com/wp-content/uploads/2024/05/fresh-whole-foods-e1717610491209-773x1024.webp">
+<link rel="icon" href="../../assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="../../es/"><img src="../../assets/img/logo.webp" alt="Wellness With Victoria" width="64" height="64"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menú principal">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Menú principal">
+      <ul><li><a href="../../es/">Inicio</a></li><li><a href="../../es/about/">Sobre mí</a></li><li><a href="../../es/services/">Servicios</a></li><li><a href="../../es/recipes/">Recetas</a></li><li><a href="../../es/blog/">Blog</a></li><li><a href="../../es/contact/" aria-current="page">Contacto</a></li></ul>
+      <div class="lang" aria-label="Idioma"><a href="../../contact/" hreflang="en" lang="en">EN</a><a href="../../ru/contact/" hreflang="ru" lang="ru">RU</a><a href="../../es/contact/" hreflang="es" lang="es" aria-current="true">ES</a></div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><h1>Contacto</h1><p>¿Tienes una pregunta o quieres reservar una consulta? Me encantará saber de ti.</p></div></section>
+<section class="section"><div class="container contact-grid">
+<div><h2>Cómo contactarme</h2><ul class="contact-list">
+<li><strong>Correo</strong><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
+<li><strong>Comunidad</strong><a href="https://www.facebook.com/groups/230573610480711" target="_blank" rel="noopener">Únete a la comunidad de Facebook</a></li>
+</ul><p>Normalmente respondo en un plazo de 2 días hábiles.</p></div>
+<form id="contact-form" data-email="idealglasscreations@gmail.com">
+<h2>Envía un mensaje</h2>
+<label for="name">Tu nombre</label><input id="name" name="name" autocomplete="name" required>
+<label for="topic">Tema</label><select id="topic" name="topic"><option value="Consulta">Consulta</option><option value="Retiros">Retiros</option><option value="Recetas">Recetas</option><option value="Otro">Otro</option></select>
+<label for="message">Mensaje</label><textarea id="message" name="message" required></textarea>
+<button class="btn btn-dark" type="submit">Enviar mensaje</button>
+<p style="font-size:.85rem;margin-top:.8rem">Se abrirá tu aplicación de correo con el mensaje listo para enviar.</p>
+</form></div></section>
+<script>
+document.getElementById('contact-form').addEventListener('submit',function(ev){ev.preventDefault();var f=this;
+var s=encodeURIComponent(f.topic.value+' — '+f.name.value);var b=encodeURIComponent(f.message.value+'\n\n'+f.name.value);
+window.location.href='mailto:'+f.dataset.email+'?subject='+s+'&body='+b;});
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>Wellness With Victoria</h4><p>Asesoría en nutrición vegetal a base de alimentos integrales para ayudarte a superar problemas de salud y sentirte mejor.</p></div>
+      <div><h4>Explorar</h4><ul><li><a href="../../es/">Inicio</a></li><li><a href="../../es/about/">Sobre mí</a></li><li><a href="../../es/services/">Servicios</a></li><li><a href="../../es/recipes/">Recetas</a></li><li><a href="../../es/blog/">Blog</a></li><li><a href="../../es/contact/" aria-current="page">Contacto</a></li></ul></div>
+      <div><h4>Contacto</h4><ul>
+        <li><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/groups/230573610480711" rel="noopener" target="_blank">Únete a la comunidad de Facebook</a></li>
+      </ul></div>
+    </div>
+    <p class="disclaimer">La información de este sitio es solo educativa y no sustituye el consejo médico. Consulta a tu médico antes de cambiar tu alimentación o tu medicación.<br>&copy; <span id="y">2026</span> Wellness With Victoria</p>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu-toggle').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);});
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
