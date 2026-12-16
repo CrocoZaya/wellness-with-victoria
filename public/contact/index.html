@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Wellness With Victoria</title>
 <meta name="description" content="Have a question or want to book a consultation? I’d love to hear from you.">
+<meta name="theme-color" content="#0E2F2B">
 <link rel="canonical" href="https://wellnesswithvictoria.com/contact/">
 <link rel="alternate" hreflang="en" href="https://wellnesswithvictoria.com/contact/"><link rel="alternate" hreflang="ru" href="https://wellnesswithvictoria.com/ru/contact/"><link rel="alternate" hreflang="es" href="https://wellnesswithvictoria.com/es/contact/"><link rel="alternate" hreflang="x-default" href="https://wellnesswithvictoria.com/contact/">
 <meta property="og:title" content="Contact | Wellness With Victoria">
 <meta property="og:description" content="Have a question or want to book a consultation? I’d love to hear from you.">
-<meta property="og:image" content="https://wellnesswithvictoria.com/assets/img/hero.webp">
+<meta property="og:image" content="https://wellnesswithvictoria.com/assets/img/victoria.jpg">
 <link rel="icon" href="../assets/img/logo.webp">
+<script>document.documentElement.className+=' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -22,13 +24,14 @@
     <a class="logo" href="../"><img src="../assets/img/logo.webp" alt="Wellness With Victoria" width="64" height="64"></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Main menu">&#9776;</button>
     <nav class="nav" id="nav" aria-label="Main menu">
-      <ul><li><a href="../">Home</a></li><li><a href="../about/">About</a></li><li><a href="../services/">Services</a></li><li><a href="../recipes/">Recipes</a></li><li><a href="../blog/">Blog</a></li><li><a href="../contact/" aria-current="page">Contact</a></li></ul>
+      <ul><li><a href="../about/">About</a></li><li><a href="../services/">Services</a></li><li><a href="../recipes/">Recipes</a></li><li><a href="../blog/">Blog</a></li><li><a href="../contact/" aria-current="page">Contact</a></li></ul>
       <div class="lang" aria-label="Language"><a href="../contact/" hreflang="en" lang="en" aria-current="true">EN</a><a href="../ru/contact/" hreflang="ru" lang="ru">RU</a><a href="../es/contact/" hreflang="es" lang="es">ES</a></div>
+      <a class="btn" href="../contact/#contact-form">Book a free 30-min call</a>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="page-hero"><div class="container"><h1>Contact</h1><p>Have a question or want to book a consultation? I’d love to hear from you.</p></div></section>
+<section class="page-hero"><div class="container"><h1 class="display split-words">Contact</h1><p class="reveal" style="--d:.3s">Have a question or want to book a consultation? I’d love to hear from you.</p></div></section>
 <section class="section"><div class="container contact-grid">
 <div><h2>Reach me</h2><ul class="contact-list">
 <li><strong>Email</strong><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
@@ -44,7 +47,7 @@
 <label for="topic">Topic</label><select id="topic" name="topic"><option value="Free 30-min call">Free 30-min call</option><option value="Coaching session">Coaching session</option><option value="Recipes">Recipes</option><option value="Other">Other</option></select>
 <label for="message">Message</label><textarea id="message" name="message" maxlength="5000" required></textarea>
 <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-language="en"></div>
-<button class="btn btn-dark" type="submit">Send message</button>
+<button class="btn" type="submit">Send message <span class="arr" aria-hidden="true">&rarr;</span></button>
 <p class="contact-status" role="status" aria-live="polite"></p>
 </form></div></section>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -54,18 +57,16 @@
   <div class="container">
     <div class="footer-grid">
       <div><h4>Wellness With Victoria</h4><p>Plant-based, whole-food nutrition coaching to help you overcome health challenges and feel your best.</p></div>
-      <div><h4>Explore</h4><ul><li><a href="../">Home</a></li><li><a href="../about/">About</a></li><li><a href="../services/">Services</a></li><li><a href="../recipes/">Recipes</a></li><li><a href="../blog/">Blog</a></li><li><a href="../contact/" aria-current="page">Contact</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="../">Home</a></li><li><a href="../about/">About</a></li><li><a href="../services/">Services</a></li><li><a href="../recipes/">Recipes</a></li><li><a href="../blog/">Blog</a></li><li><a href="../contact/">Contact</a></li></ul></div>
       <div><h4>Connect</h4><ul>
         <li><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
         <li><a href="https://www.facebook.com/groups/230573610480711" rel="noopener" target="_blank">Join the Facebook community</a></li>
       </ul></div>
     </div>
+    <p class="wordmark" aria-hidden="true" data-scroll-x="-30">Plant power ✳ Victoria ✳ Plant power</p>
     <p class="disclaimer">The information on this site is for education only and is not a substitute for medical advice. Talk to your doctor before making changes to your diet or medication.<br>&copy; <span id="y">2026</span> Wellness With Victoria</p>
   </div>
 </footer>
-<script>
-document.querySelector('.menu-toggle').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);});
-document.getElementById('y').textContent=new Date().getFullYear();
-</script>
+<script src="../assets/js/site.js" defer></script>
 </body>
 </html>
