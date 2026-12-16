@@ -214,3 +214,11 @@ T["bold"] = {
     "ready_btn": "Reserva tu llamada gratuita",
     "giant": "Poder vegetal",
 }
+T["bold"].update({
+    "reels": ["Vídeos cortos.", "Consejos reales.", "Directo de Victoria."],
+    "reels_text": "Consejos de nutrición rápidos y sinceros desde la cocina y la vida de Victoria. Toca un vídeo para verlo con sonido.",
+    "reels_btn": "Más vídeos",
+    "arc": "Come plantas ✳ Siéntete viva ✳ ",
+    "sound": "Activar sonido",
+    "styleguide": "Sistema de diseño",
+})

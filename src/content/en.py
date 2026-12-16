@@ -214,3 +214,11 @@ T["bold"] = {
     "ready_btn": "Book your free call",
     "giant": "Plant power",
 }
+T["bold"].update({
+    "reels": ["Short videos.", "Real tips.", "Straight from Victoria."],
+    "reels_text": "Quick, honest nutrition tips from Victoria’s kitchen and life. Tap a video to watch with sound.",
+    "reels_btn": "More videos",
+    "arc": "Eat plants ✳ Feel alive ✳ ",
+    "sound": "Sound on",
+    "styleguide": "Design system",
+})

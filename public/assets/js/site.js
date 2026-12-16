@@ -70,6 +70,7 @@
   var par = Array.prototype.slice.call(document.querySelectorAll('[data-speed]'));
   var side = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-x]'));
   var tracks = Array.prototype.slice.call(document.querySelectorAll('.marquee-track'));
+  var arcs = Array.prototype.slice.call(document.querySelectorAll('[data-arc]'));
   var lastY = window.scrollY, dir = 1, offset = 0, ticking = false, running = false;
 
   function frame() {
@@ -81,6 +82,11 @@
       if (r.bottom < -200 || r.top > vh + 200) return;
       var c = r.top + r.height / 2 - vh / 2;
       el.style.transform = 'translate3d(0,' + (c * parseFloat(el.getAttribute('data-speed'))).toFixed(1) + 'px,0)';
+    });
+    arcs.forEach(function (tp) {
+      var r = tp.closest('svg').getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      tp.setAttribute('startOffset', (-((vh - r.top) / (vh + r.height)) * 40).toFixed(2) + '%');
     });
     side.forEach(function (el) {
       var r = el.getBoundingClientRect();
@@ -109,6 +115,25 @@
   window.addEventListener('resize', onScroll);
   if (reduce.addEventListener) reduce.addEventListener('change', function () { par.concat(side).forEach(function (el) { el.style.transform = ''; }); frame(); start(); });
   frame(); start();
+
+  // Autoplaying muted video frames: play only when visible and motion is allowed; tap the button for sound
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video[data-auto]'));
+  function syncVideos() { vids.forEach(function (v) { if (reduce.matches) { v.pause(); v.controls = true; } }); }
+  if ('IntersectionObserver' in window && vids.length) {
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (reduce.matches) return; if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function () {}); } else en.target.pause(); });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { v.removeAttribute('autoplay'); vo.observe(v); });
+  }
+  syncVideos(); if (reduce.addEventListener) reduce.addEventListener('change', syncVideos);
+  document.querySelectorAll('.frame .mute').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.parentNode.querySelector('video'), on = v.muted;
+      vids.forEach(function (o) { if (o !== v) { o.muted = true; } });
+      document.querySelectorAll('.frame .mute').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); o.innerHTML = '&#128263;'; });
+      v.muted = !on; if (on) { v.play(); b.setAttribute('aria-pressed', 'true'); b.innerHTML = '&#128266;'; }
+    });
+  });
 
   // Cursor dot (pointer devices only)
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

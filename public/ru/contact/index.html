@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Контакты | Wellness With Victoria</title>
 <meta name="description" content="Есть вопрос или хотите записаться на консультацию? Буду рада вашему сообщению.">
-<meta name="theme-color" content="#0E2F2B">
+<meta name="theme-color" content="#A9C496">
 <link rel="canonical" href="https://wellnesswithvictoria.com/ru/contact/">
 <link rel="alternate" hreflang="en" href="https://wellnesswithvictoria.com/contact/"><link rel="alternate" hreflang="ru" href="https://wellnesswithvictoria.com/ru/contact/"><link rel="alternate" hreflang="es" href="https://wellnesswithvictoria.com/es/contact/"><link rel="alternate" hreflang="x-default" href="https://wellnesswithvictoria.com/contact/">
 <meta property="og:title" content="Контакты | Wellness With Victoria">
@@ -14,30 +14,35 @@
 <link rel="icon" href="../../assets/img/logo.webp">
 <script>document.documentElement.className+=' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Roboto+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="../../ru/"><img src="../../assets/img/logo.webp" alt="Wellness With Victoria" width="64" height="64"></a>
+    <a class="logo" href="../../ru/"><img src="../../assets/img/logo.webp" alt="Wellness With Victoria" width="54" height="54"></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Главное меню">&#9776;</button>
     <nav class="nav" id="nav" aria-label="Главное меню">
-      <ul><li><a href="../../ru/about/">Обо мне</a></li><li><a href="../../ru/services/">Услуги</a></li><li><a href="../../ru/recipes/">Рецепты</a></li><li><a href="../../ru/blog/">Блог</a></li><li><a href="../../ru/contact/" aria-current="page">Контакты</a></li></ul>
+      <ul><li><a class="pill" href="../../ru/about/">Обо мне</a></li><li><a class="pill" href="../../ru/services/">Услуги</a></li><li><a class="pill" href="../../ru/recipes/">Рецепты</a></li><li><a class="pill" href="../../ru/blog/">Блог</a></li><li><a class="pill" href="../../ru/contact/" aria-current="page">Контакты</a></li></ul>
       <div class="lang" aria-label="Язык"><a href="../../contact/" hreflang="en" lang="en">EN</a><a href="../../ru/contact/" hreflang="ru" lang="ru" aria-current="true">RU</a><a href="../../es/contact/" hreflang="es" lang="es">ES</a></div>
-      <a class="btn" href="../../ru/contact/#contact-form">Бесплатный звонок 30 мин</a>
+      <a class="btn" href="../../ru/contact/#contact-form"><span class="btn-ico" aria-hidden="true"><span>&#8599;</span></span><span class="btn-lbl">Бесплатный звонок 30 мин</span></a>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="page-hero"><div class="container"><h1 class="display split-words">Контакты</h1><p class="reveal" style="--d:.3s">Есть вопрос или хотите записаться на консультацию? Буду рада вашему сообщению.</p></div></section>
-<section class="section"><div class="container contact-grid">
+<section class="page-hero s-sage"><span class="ring" aria-hidden="true" data-speed="-0.15"></span><div class="container"><h1 class="display split-words">Контакты</h1><p class="reveal" style="--d:.3s">Есть вопрос или хотите записаться на консультацию? Буду рада вашему сообщению.</p></div></section>
+<svg class="arc" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect width="1600" height="480" fill="var(--c-sage)"/><path d="M-200,420 Q800,-40 1800,420 L1800,520 L-200,520 Z" fill="var(--c-sage-light)"/>
+<path id="arcpath" d="M-200,420 Q800,-40 1800,420" fill="none" stroke="var(--c-forest)" stroke-width="150"/>
+<text class="arc-text" font-size="104" fill="var(--c-sage)" dy="36"><textPath href="#arcpath" data-arc startOffset="0">Ешь растения ✳ Живи ярко ✳ Ешь растения ✳ Живи ярко ✳ Ешь растения ✳ Живи ярко ✳ Ешь растения ✳ Живи ярко ✳ Ешь растения ✳ Живи ярко ✳ Ешь растения ✳ Живи ярко ✳ </textPath></text></svg>
+<section class="section s-light section--tight"><div class="container contact-grid">
 <div><h2>Как со мной связаться</h2><ul class="contact-list">
 <li><strong>Эл. почта</strong><a href="mailto:wellnesswithvictoria@gmail.com">wellnesswithvictoria@gmail.com</a></li>
 <li><strong>Сообщество</strong><a href="https://www.facebook.com/groups/230573610480711" target="_blank" rel="noopener">Сообщество в Facebook</a></li>
 </ul><p>Обычно я отвечаю в течение 2 рабочих дней.</p></div>
-<form id="contact-form" action="/contact/send.php" method="post"
+<form id="contact-form" class="form-card" action="/contact/send.php" method="post"
  data-ok="Спасибо! Ваше сообщение отправлено." data-err="Не удалось отправить сообщение. Попробуйте позже." data-cap="Пожалуйста, пройдите проверку над кнопкой.">
 <h2>Отправить сообщение</h2>
 <input type="hidden" name="lang" value="ru">
@@ -47,7 +52,7 @@
 <label for="topic">Тема</label><select id="topic" name="topic"><option value="Бесплатный звонок 30 мин">Бесплатный звонок 30 мин</option><option value="Коучинг-сессия">Коучинг-сессия</option><option value="Рецепты">Рецепты</option><option value="Другое">Другое</option></select>
 <label for="message">Сообщение</label><textarea id="message" name="message" maxlength="5000" required></textarea>
 <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-language="ru"></div>
-<button class="btn" type="submit">Отправить <span class="arr" aria-hidden="true">&rarr;</span></button>
+<button class="btn" type="submit"><span class="btn-ico" aria-hidden="true"><span>&#8599;</span></span><span class="btn-lbl">Отправить</span></button>
 <p class="contact-status" role="status" aria-live="polite"></p>
 </form></div></section>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
