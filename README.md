@@ -21,6 +21,6 @@ python3 src/build.py
 Add an item to `recipes.items` or `blog.items` in each language file (same `slug` in all three), then rebuild.
 
 ## Notes
-- Images (except the logo) still load from the current WordPress site. Copy them into `src/assets/img/` and add them to `LOCAL_IMG` in `build.py` before the old site goes offline.
+- Images: run the "Fetch images from old site" action (Actions tab) to copy them into `src/assets/img/`. Pages use a local copy when one exists.
 - The contact form opens the visitor's email app addressed to `FORM_TO` in `build.py`.
 - Recipes and blog posts are drafts for Victoria to review.

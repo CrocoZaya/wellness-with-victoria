@@ -57,13 +57,19 @@ def e(s):
     return html.escape(s, quote=True)
 
 
-# Images already copied into src/assets/img/ (served locally).
-LOCAL_IMG = {"logo": "assets/img/logo.webp"}
+IMG_DIR = SRC / "assets" / "img"
 
 
-def img(key):
-    if key in LOCAL_IMG:
-        return "@@UP@@" + LOCAL_IMG[key]  # replaced with the page's relative prefix
+def local_name(key):
+    """File name of an image in src/assets/img/, e.g. 'hero.webp'."""
+    return "logo.webp" if key == "logo" else key + Path(IMG[key]).suffix
+
+
+def img(key, absolute=False):
+    """Local copy if it exists (see src/fetch_images.py), else the old WordPress URL."""
+    name = local_name(key)
+    if (IMG_DIR / name).exists():
+        return (SITE_URL + "/" if absolute else "@@UP@@") + "assets/img/" + name
     return IMG_REMOTE + IMG[key]
 
 
@@ -105,7 +111,7 @@ def layout(T, lang, here, page, title, description, body, alt_paths):
 {hreflang}
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:image" content="{img('hero')}">
+<meta property="og:image" content="{img('hero', absolute=True)}">
 <link rel="icon" href="{img('logo')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
