@@ -157,9 +157,9 @@ document.getElementById('y').textContent=new Date().getFullYear();
 # ---------- Sections ----------
 
 def services_cards(T, up, lang):
-    keys = [("recipes", "recipes", page_path(lang, "recipes")),
-            ("retreats", "retreats", page_path(lang, "services") + "#retreats"),
-            ("consult", "consult", page_path(lang, "services") + "#consultation")]
+    keys = [("call", "avocado", page_path(lang, "contact") + "#contact-form"),
+            ("consult", "consult", page_path(lang, "services") + "#prices"),
+            ("recipes", "recipes", page_path(lang, "recipes"))]
     out = []
     for k, im, href in keys:
         s = T["services"][k]
@@ -179,6 +179,33 @@ def health_section(T):
     return f"""<section class="section"><div class="container center">
 <h2>{e(T['health']['title'])}</h2><p class="lead">{e(T['health']['intro'])}</p>
 <div class="health">{"".join(items)}</div></div></section>"""
+
+
+def help_section(T):
+    H = T["home"]
+    items = "".join(f"<li>{e(x)}</li>" for x in H["help_items"])
+    return f"""<section class="section help"><div class="container center">
+<h2>{e(H['help_title'])}</h2><ul class="help-list">{items}</ul>
+<p class="help-note">{e(H['help_note'])}</p></div></section>"""
+
+
+def pricing(T, up, lang):
+    S = T["services"]
+    cards = []
+    for i, (name, price, length, desc) in enumerate(S["pricing"]):
+        btn = S["book_call"] if i == 0 else S["book"]
+        cards.append(f"""<article class="price-card{' featured' if i == 0 else ''}"><h3>{e(name)}</h3>
+<p class="price">{e(price)}</p><p class="meta">{e(length)}</p><p>{e(desc)}</p>
+<a class="btn btn-dark" href="{up}{page_path(lang, 'contact')}#contact-form">{e(btn)}</a></article>""")
+    return f"""<section class="section" id="prices"><div class="container center">
+<h2>{e(S['pricing_title'])}</h2><div class="prices">{"".join(cards)}</div></div></section>"""
+
+
+def faq(T):
+    S = T["services"]
+    qs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in S["faq"])
+    return f"""<section class="section" id="faq"><div class="container prose">
+<h2>{e(S['faq_title'])}</h2><div class="faq">{qs}</div></div></section>"""
 
 
 def testimonials(T):
@@ -209,9 +236,11 @@ def build_home(T, lang, up):
     H = T["home"]
     return f"""<section class="hero" style="--hero-bg:url('{img('bg')}')"><div class="container hero-grid">
 <div class="hero-img"><img src="{img('hero')}" alt="{e(H['hero_alt'])}"></div>
-<div class="hero-card"><h1>{e(H['hero'])}</h1>
-<a class="btn" href="{up}{page_path(lang, 'contact')}">&#9993; {e(H['hero_cta'])}</a></div>
+<div class="hero-card"><h1>{e(H['hero'])}</h1><p>{e(H['hero_sub'])}</p>
+<div class="hero-ctas"><a class="btn" href="{up}{page_path(lang, 'contact')}#contact-form">{e(H['hero_cta'])}</a>
+<a class="btn btn-ghost" href="{up}{page_path(lang, 'services')}#prices">{e(H['hero_cta2'])}</a></div></div>
 </div></section>
+{help_section(T)}
 <section class="section"><div class="container split">
 <div><h2>{e(H['meet'])}</h2><p class="subtitle">{e(H['journey'])}</p>
 {"".join(f"<p>{e(p)}</p>" for p in T['about']['story'][:2])}
@@ -243,31 +272,30 @@ def build_about(T, lang, up):
 
 
 def retreat_videos(S, up):
-    """Gallery of every .mp4 in src/assets/video/ (clips from past retreats)."""
+    """Gallery of every .mp4 in src/assets/video/ ("Videos from Victoria")."""
     vids = sorted((SRC / "assets" / "video").glob("*.mp4"))
     if not vids:
         return ""
     items = "".join(
         f'<video controls playsinline preload="metadata" src="{up}assets/video/{v.name}#t=0.5"></video>' for v in vids)
-    return f"""<div class="container videos"><h3>{e(S['retreat_videos'])}</h3><div class="video-grid">{items}</div></div>"""
+    return f"""<section class="section" id="videos"><div class="container videos"><h2>{e(S['retreat_videos'])}</h2><div class="video-grid">{items}</div></div></section>"""
 
 
 def build_services(T, lang, up):
     S = T["services"]
     blocks = []
-    for k, im, anchor in [("consult", "consult", "consultation"), ("retreats", "retreats", "retreats"), ("recipes", "recipes", "recipes")]:
-        s = S[k]
-        lis = "".join(f"<li>{e(x)}</li>" for x in s["points"])
+    for k, im, anchor in [("consult", "consult", "consultation"), ("recipes", "recipes", "recipes")]:
+        sv = S[k]
+        lis = "".join(f"<li>{e(x)}</li>" for x in sv["points"])
         if k == "consult":
-            btn = f'<a class="btn btn-dark" href="{up}{page_path(lang, "contact")}">{e(S["book"])}</a>'
-        elif k == "retreats":
-            btn = f'<a class="btn btn-dark" href="{up}{page_path(lang, "contact")}">{e(S["ask_retreats"])}</a>'
+            btn = f'<a class="btn btn-dark" href="{up}{page_path(lang, "contact")}#contact-form">{e(S["book_call"])}</a>'
         else:
             btn = f'<a class="btn btn-dark" href="{up}{page_path(lang, "recipes")}">{e(S["see_recipes"])}</a>'
         blocks.append(f"""<section class="section" id="{anchor}"><div class="container split">
 <div class="portrait round"><img src="{img(im)}" alt="" loading="lazy"></div>
-<div><h2>{e(s['title'])}</h2><p>{e(s['long'])}</p><ul>{lis}</ul>{btn}</div></div>{retreat_videos(S, up) if k == "retreats" else ""}</section>""")
-    return page_hero(S["title"], S["intro"]) + "".join(blocks) + health_section(T) + cta(T, up, lang)
+<div><h2>{e(sv['title'])}</h2><p>{e(sv['long'])}</p><ul>{lis}</ul>{btn}</div></div></section>""")
+    return (page_hero(S["title"], S["intro"]) + pricing(T, up, lang) + "".join(blocks)
+            + retreat_videos(S, up) + faq(T) + cta(T, up, lang))
 
 
 def build_list(T, lang, up, kind):

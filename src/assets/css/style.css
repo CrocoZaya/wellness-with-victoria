@@ -169,3 +169,27 @@ form .btn { margin-top: 1.2rem; }
 .videos { margin-top: 2.5rem; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
 .video-grid video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; background: var(--primary); }
+
+/* Hero CTAs */
+.hero-card p { color: var(--mint); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
+.btn-ghost { background: transparent; color: var(--mint); border: 1px solid var(--mint); }
+.btn-ghost:hover { background: var(--mint); color: var(--primary); }
+[id] { scroll-margin-top: 96px; }
+
+/* "I can help with" */
+.help-list { list-style: none; padding: 0; margin: 1.5rem auto 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; max-width: 900px; }
+.help-list li { background: var(--mint); color: var(--primary); border: 1px solid #d6ecc9; border-radius: 99px; padding: .45rem 1.1rem; font-weight: 400; }
+.help-note { font-size: .95rem; color: var(--heading); max-width: 60ch; margin-inline: auto; }
+
+/* Prices */
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: 1.5rem; margin-top: 1.5rem; text-align: left; }
+.price-card { background: var(--white); border: 1px solid #d6ecc9; border-radius: var(--radius); padding: 1.8rem; display: flex; flex-direction: column; }
+.price-card.featured { background: var(--mint); border-color: var(--accent); }
+.price-card .price { font-size: 2.2rem; font-weight: 400; color: var(--primary); margin: 0; line-height: 1.2; }
+.price-card .btn { margin-top: auto; align-self: flex-start; }
+
+/* FAQ */
+.faq details { border-bottom: 1px solid #dfe8d8; padding: 1rem 0; }
+.faq summary { cursor: pointer; font-weight: 400; color: var(--heading); font-size: 1.1rem; }
+.faq details p { margin: .7rem 0 0; }
