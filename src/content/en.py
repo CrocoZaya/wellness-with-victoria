@@ -45,6 +45,7 @@ T = {
         "title": "Services",
         "intro": "Personal guidance, immersive retreats and everyday recipes to support your plant-based journey.",
         "ask_retreats": "Ask about retreats",
+        "retreat_videos": "Videos from Victoria",
         "book": "Book a consultation",
         "see_recipes": "Browse recipes",
         "consult": {

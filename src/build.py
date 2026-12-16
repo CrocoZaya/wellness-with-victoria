@@ -242,6 +242,16 @@ def build_about(T, lang, up):
 {cta(T, up, lang)}"""
 
 
+def retreat_videos(S, up):
+    """Gallery of every .mp4 in src/assets/video/ (clips from past retreats)."""
+    vids = sorted((SRC / "assets" / "video").glob("*.mp4"))
+    if not vids:
+        return ""
+    items = "".join(
+        f'<video controls playsinline preload="metadata" src="{up}assets/video/{v.name}#t=0.5"></video>' for v in vids)
+    return f"""<div class="container videos"><h3>{e(S['retreat_videos'])}</h3><div class="video-grid">{items}</div></div>"""
+
+
 def build_services(T, lang, up):
     S = T["services"]
     blocks = []
@@ -256,7 +266,7 @@ def build_services(T, lang, up):
             btn = f'<a class="btn btn-dark" href="{up}{page_path(lang, "recipes")}">{e(S["see_recipes"])}</a>'
         blocks.append(f"""<section class="section" id="{anchor}"><div class="container split">
 <div class="portrait round"><img src="{img(im)}" alt="" loading="lazy"></div>
-<div><h2>{e(s['title'])}</h2><p>{e(s['long'])}</p><ul>{lis}</ul>{btn}</div></div></section>""")
+<div><h2>{e(s['title'])}</h2><p>{e(s['long'])}</p><ul>{lis}</ul>{btn}</div></div>{retreat_videos(S, up) if k == "retreats" else ""}</section>""")
     return page_hero(S["title"], S["intro"]) + "".join(blocks) + health_section(T) + cta(T, up, lang)
 
 

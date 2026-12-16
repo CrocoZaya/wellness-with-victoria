@@ -45,6 +45,7 @@ T = {
         "title": "Servicios",
         "intro": "Acompañamiento personal, retiros inmersivos y recetas para el día a día en tu camino hacia la alimentación vegetal.",
         "ask_retreats": "Pregunta por los retiros",
+        "retreat_videos": "Videos de Victoria",
         "book": "Reserva una consulta",
         "see_recipes": "Ver recetas",
         "consult": {

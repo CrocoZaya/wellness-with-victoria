@@ -166,3 +166,6 @@ form .btn { margin-top: 1.2rem; }
 .cf-turnstile { margin-top: 1rem; min-height: 65px; }
 .contact-status { margin-top: .8rem; font-weight: 400; }
 .contact-status.ok { color: var(--accent); } .contact-status.err { color: #b3261e; }
+.videos { margin-top: 2.5rem; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.video-grid video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; background: var(--primary); }
